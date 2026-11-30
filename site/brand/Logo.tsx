@@ -5,21 +5,23 @@ import { SITE } from "../site.ts";
 export function Wordmark({ size = 24, className = "", title = SITE.name }: { size?: number; className?: string; title?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-[0.22em] font-black leading-none select-none ${className}`}
-      style={{ fontSize: Math.round(size * 0.88) }}
+      className={`inline-flex items-center leading-none select-none ${className}`}
+      style={{ fontSize: Math.round(size * 0.92) }}
       aria-label={title}
       role="img"
     >
-      <span
-        aria-hidden="true"
-        className="inline-flex items-center justify-center rounded-mark bg-accent px-[0.28em] py-[0.14em] text-[0.84em] tracking-[0.02em] text-accent-contrast"
-      >
+      <span aria-hidden="true" className="font-black tracking-[-0.03em] text-ink">
         EC
       </span>
-      <span aria-hidden="true" className="tracking-[-0.02em] text-ink">
+      <span
+        aria-hidden="true"
+        className="mx-[0.24em] inline-flex size-[0.42em] shrink-0 items-center justify-center rounded-full bg-accent/20"
+      >
+        <span className="size-[0.22em] rounded-full bg-accent" />
+      </span>
+      <span aria-hidden="true" className="font-extrabold tracking-[0.01em] text-accent">
         HOT
       </span>
-      <span aria-hidden="true" className="-ml-[0.12em] -mt-[0.52em] inline-block size-[0.22em] rounded-full bg-hot" />
     </span>
   );
 }
