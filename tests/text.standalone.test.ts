@@ -85,8 +85,12 @@ test("a few Han characters in a long English body do not make it Chinese", () =>
 });
 
 test("displayTag maps slash tags to clean labels and keeps ordinary tags", () => {
-  assert.equal(displayTag("产品/工具"), "产品工具");
-  assert.equal(displayTag("运营/实操"), "运营实操");
+  assert.equal(displayTag("政策/合规"), "政策合规");
+  assert.equal(displayTag("渠道/格局"), "渠道格局");
+  assert.equal(displayTag("标杆/案例"), "标杆案例");
   assert.equal(displayTag("售后/仅退款"), "售后规则");
+  assert.equal(displayTag("税务/监管"), "税务监管");
+  assert.equal(displayTag("国补/消费政策"), "国补政策");
+  assert.equal(displayTag("出海/跨境"), "出海跨境");
   assert.equal(displayTag("淘宝/天猫"), "淘宝/天猫");
 });

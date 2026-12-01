@@ -2,18 +2,13 @@
   "groups": [
     {
       "key": "company",
-      "name": "平台与生态",
-      "blurb": "追踪核心电商平台、服务商与供应链的规则及业务动态"
+      "name": "核心平台",
+      "blurb": "追踪国内外主流电商平台的规则红线、财报战略与渠道格局变化"
     },
     {
       "key": "field",
-      "name": "核心业务议题",
-      "blurb": "按经营环节与打法深挖：全站推广、店播达播、SaaS 与 AI 提效……"
-    },
-    {
-      "key": "genre",
-      "name": "内容类型",
-      "blurb": "按信息形态浏览：平台新规、产品工具、大促战报、运营实操……"
+      "name": "老板必盯议题",
+      "blurb": "按影响企业利润、合规红线与增长方向的核心商业议题集中追踪"
     }
   ],
   "topics": [
@@ -23,7 +18,7 @@
       "group": "company",
       "entityId": "taotian",
       "aliases": ["淘宝", "天猫", "千牛", "阿里妈妈"],
-      "definition": "淘宝、天猫、阿里妈妈与千牛的平台规则、流量分配、AI 工具及商家政策动态。"
+      "definition": "淘宝、天猫的费率与保证金红线、售后政策、大盘财报及即时零售与渠道战略变动。"
     },
     {
       "slug": "douyin",
@@ -31,7 +26,15 @@
       "group": "company",
       "entityId": "douyin",
       "aliases": ["抖店", "巨量千川", "巨量引擎"],
-      "definition": "抖音电商货架与内容场规则、巨量千川投流、达人分销与商家扶持政策。"
+      "definition": "抖音电商货架与内容场格局、佣金费率与退货治理、商业化战略及品牌增长动向。"
+    },
+    {
+      "slug": "jd",
+      "name": "京东",
+      "group": "company",
+      "entityId": "jd",
+      "aliases": ["京东零售", "京东物流", "京东秒送"],
+      "definition": "京东自营与 POP 生态政策、百亿补贴、即时零售布局、物流履约及平台财报战略。"
     },
     {
       "slug": "pinduoduo",
@@ -39,15 +42,7 @@
       "group": "company",
       "entityId": "pinduoduo",
       "aliases": ["PDD", "百亿补贴"],
-      "definition": "拼多多商家规则、百亿补贴、售后与费率调整及财报战略动向。"
-    },
-    {
-      "slug": "jd",
-      "name": "京东",
-      "group": "company",
-      "entityId": "jd",
-      "aliases": ["京东零售", "京东物流"],
-      "definition": "京东自营与 POP 商家生态、京准通、百亿补贴及即时零售布局。"
+      "definition": "拼多多商家规则、百亿补贴策略、售后与费率调整、平台业绩及出海协同动向。"
     },
     {
       "slug": "xiaohongshu",
@@ -55,7 +50,7 @@
       "group": "company",
       "entityId": "xiaohongshu",
       "aliases": ["小红书", "薯店", "蒲公英"],
-      "definition": "小红书买手直播、笔记带货、店铺运营规则与聚光种草投放动向。"
+      "definition": "小红书商业化与电商格局演进、买手生态及消费品牌种草转化趋势。"
     },
     {
       "slug": "wechat-shop",
@@ -63,219 +58,65 @@
       "group": "company",
       "entityId": "wechat-shop",
       "aliases": ["微信小店", "视频号", "微信电商"],
-      "definition": "微信小店生态政策、送礼与社交裂变、视频号带货及私域转化动态。"
+      "definition": "微信小店生态政策、送礼与社交电商红利、视频号商业化及私域复购格局。"
     },
     {
-      "slug": "kuaishou",
-      "name": "快手电商",
+      "slug": "amazon",
+      "name": "Amazon（亚马逊）",
       "group": "company",
-      "entityId": "kuaishou",
-      "aliases": ["快手", "磁力金牛"],
-      "definition": "快手电商泛货架与达人分销、磁力金牛投放及产业带商家政策。"
+      "entityId": "amazon",
+      "aliases": ["亚马逊", "Amazon"],
+      "definition": "亚马逊卖家费率、广告与 FBA 成本结构、合规红线及 Amazon Haul 等新渠道格局。"
     },
     {
-      "slug": "meituan",
-      "name": "美团闪购 / 即时零售",
+      "slug": "tiktok-shop",
+      "name": "TikTok Shop",
       "group": "company",
-      "entityId": "meituan",
-      "aliases": ["美团闪购", "小象超市"],
-      "definition": "美团闪购、闪电仓及本地生活即时零售的品牌入驻与履约动态。"
+      "entityId": "tiktok-shop",
+      "aliases": ["TikTok电商", "TTS"],
+      "definition": "TikTok Shop 海外站点扩张、佣金与合规政策变动、内容电商商业化格局。"
     },
     {
-      "slug": "1688",
-      "name": "1688",
-      "group": "company",
-      "entityId": "1688",
-      "definition": "1688 产业带货源、厂货通、一件代发及供采对接规则变化。"
-    },
-    {
-      "slug": "youzan",
-      "name": "有赞",
-      "group": "company",
-      "entityId": "youzan",
-      "definition": "有赞私域 SaaS、门店数字化、AI 导购与商家服务产品迭代。"
-    },
-    {
-      "slug": "weimob",
-      "name": "微盟",
-      "group": "company",
-      "entityId": "weimob",
-      "definition": "微盟零售 SaaS、微信生态营销服务及 AI 商业化工具更新。"
-    },
-    {
-      "slug": "jushuitan",
-      "name": "聚水潭",
-      "group": "company",
-      "entityId": "jushuitan",
-      "definition": "聚水潭电商 ERP、多平台订单履约与供应链协同动态。"
-    },
-    {
-      "slug": "cainiao",
-      "name": "菜鸟",
-      "group": "company",
-      "entityId": "cainiao",
-      "definition": "菜鸟仓配网络、大促快递保障及商家物流产品调整。"
-    },
-    {
-      "slug": "shunfeng",
-      "name": "顺丰",
-      "group": "company",
-      "entityId": "shunfeng",
-      "definition": "顺丰电商件服务、生鲜冷链、同城急送与供应链解决方案动态。"
-    },
-    {
-      "slug": "temu",
-      "name": "Temu",
-      "group": "company",
-      "entityId": "temu",
-      "definition": "Temu 半托管与全托管规则变动及对国内产业带供货商的影响。"
-    },
-    {
-      "slug": "shein",
-      "name": "SHEIN",
-      "group": "company",
-      "entityId": "shein",
-      "definition": "SHEIN 平台化招商、国内柔性供应链及产业带合作动态。"
-    },
-    {
-      "slug": "sitewide-ads",
-      "name": "全站推广与投流",
+      "slug": "fees-aftersales",
+      "name": "平台费率与售后规则",
       "group": "field",
-      "tags": ["全站推广"],
-      "definition": "各平台全站推广、付免联动、ROI 出价模型与付费投放规则变化。"
+      "tags": ["费率/保证金", "售后/仅退款", "平台新规"],
+      "definition": "直接影响企业净利润与现金流的佣金扣点、软件服务费、保证金、仅退款及运费险大改。"
     },
     {
-      "slug": "livestream",
-      "name": "店播与达播",
+      "slug": "tax-compliance",
+      "name": "税务与监管合规",
       "group": "field",
-      "tags": ["店播/达播", "直播/内容"],
-      "definition": "品牌自播、达人分销、主播合规、直播间转化与 MCN 合作模式变化。"
-    },
-    {
-      "slug": "seeding",
-      "name": "短视频与内容种草",
-      "group": "field",
-      "tags": ["短视频种草"],
-      "definition": "小红书、抖音等内容场的种草转化、种草直达与全域度量打法。"
-    },
-    {
-      "slug": "private-domain",
-      "name": "私域与复购",
-      "group": "field",
-      "tags": ["私域/复购"],
-      "definition": "企业微信、会员体系、小程序与微信生态内的用户留存与复购运营。"
+      "tags": ["税务/监管", "政策/合规", "国补/消费政策"],
+      "definition": "电商税务合规、市场监管与消保执法、广告法、产品质量抽检及国家消费补贴政策红利。"
     },
     {
       "slug": "instant-retail",
-      "name": "即时零售",
+      "name": "即时零售与近场电商",
       "group": "field",
       "tags": ["即时零售"],
-      "definition": "闪电仓、小时达、本地门店履约以及品牌布局即时零售的增量机会。"
+      "definition": "美团闪购、京东秒送、淘宝闪购正面交锋下的近场履约、闪电仓与品牌渠道增量。"
     },
     {
-      "slug": "factory-brands",
-      "name": "白牌与产业带",
+      "slug": "global-channels",
+      "name": "品牌出海与海外渠道",
       "group": "field",
-      "tags": ["白牌/产业带"],
-      "definition": "源头工厂、产业带白牌突围、平替消费与柔性供应链动态。"
+      "tags": ["出海/跨境"],
+      "definition": "Amazon、TikTok Shop、Temu、SHEIN 渠道博弈、海外关税合规与中国消费品牌出海格局。"
     },
     {
-      "slug": "fees-deposits",
-      "name": "费率与保证金",
+      "slug": "brand-cases",
+      "name": "品牌盈利与标杆复盘",
       "group": "field",
-      "tags": ["费率/保证金"],
-      "definition": "平台基础软件服务费、类目扣点、保证金调整与减免补贴政策。"
-    },
-    {
-      "slug": "after-sales",
-      "name": "售后与仅退款",
-      "group": "field",
-      "tags": ["售后/仅退款"],
-      "definition": "仅退款规则收紧或放宽、运费险、体验分与商家申诉权益变化。"
-    },
-    {
-      "slug": "ecommerce-saas",
-      "name": "电商 SaaS 与服务商",
-      "group": "field",
-      "tags": ["电商SaaS"],
-      "definition": "ERP、CRM、客服、数据分析与代运营服务商的产品能力及生态变化。"
+      "tags": ["标杆/案例", "财报/战略"],
+      "definition": "头部消费品牌与电商品牌的盈利结构、财报拆解、增长破局与踩坑深度复盘。"
     },
     {
       "slug": "ai-ecommerce",
-      "name": "AI 电商提效",
+      "name": "AI 组织降本与提效",
       "group": "field",
       "tags": ["AI提效", "AI电商"],
-      "definition": "AI 商拍生图、数字人直播、智能客服、AI 选品与投放提效实战工具。"
-    },
-    {
-      "slug": "mcn-creators",
-      "name": "MCN 与达人生态",
-      "group": "field",
-      "tags": ["MCN/达人"],
-      "definition": "头部主播与 MCN 机构动向、佣金分账机制、买手与 KOC 合作趋势。"
-    },
-    {
-      "slug": "festivals",
-      "name": "618 与双 11 大促",
-      "group": "field",
-      "tags": ["618/双11", "大促/战报"],
-      "definition": "618、双 11、年货节等大促节点节奏、玩法变化与复盘战报。"
-    },
-    {
-      "slug": "platform-rules",
-      "name": "平台新规",
-      "group": "genre",
-      "tags": ["平台新规"],
-      "definition": "各大电商平台正式发布的商家规则、算法与交易机制调整。"
-    },
-    {
-      "slug": "product-tools",
-      "name": "产品与工具",
-      "group": "genre",
-      "tags": ["产品/工具"],
-      "definition": "平台商家工具、投放系统及第三方电商 SaaS/AI 工具发布更新。"
-    },
-    {
-      "slug": "policy-compliance",
-      "name": "政策与合规",
-      "group": "genre",
-      "tags": ["政策/合规"],
-      "definition": "电商税务、市场监管、消费者权益保护、广告法及数据合规动态。"
-    },
-    {
-      "slug": "category-trends",
-      "name": "品类与消费趋势",
-      "group": "genre",
-      "tags": ["品类/消费"],
-      "definition": "消费分级、高增长细分品类、渠道结构变化与行业研究报告。"
-    },
-    {
-      "slug": "playbooks",
-      "name": "运营实操",
-      "group": "genre",
-      "tags": ["运营/实操"],
-      "definition": "经过验证的选品、投流、直播承接与组织提效复盘经验。"
-    },
-    {
-      "slug": "opinions",
-      "name": "行业观点",
-      "group": "genre",
-      "tags": ["行业观点"],
-      "definition": "平台高管、头部操盘手、服务商及研究机构的一线商业判断。"
-    },
-    {
-      "slug": "industry-news",
-      "name": "行业与财报",
-      "group": "genre",
-      "tags": ["行业动态", "财报/投融资"],
-      "definition": "平台季报年报、大促 GMV 表现、投融资并购与竞争格局变化。"
-    },
-    {
-      "slug": "supply-chain",
-      "name": "供应链与物流",
-      "group": "genre",
-      "tags": ["供应链/物流"],
-      "definition": "快递费率、云仓履约、逆向退货与产业带供应链效率变革。"
+      "definition": "经过真实业务验证的 AI 组织降本增效标杆案例与企业级电商落地实践。"
     }
   ]
 }

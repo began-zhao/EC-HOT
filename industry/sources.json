@@ -1,81 +1,57 @@
 {
-  "$comment": "国内电商首批信源配置：包含已实测可用的网页列表/RSS（enabled=true）与待补 ghid/Key 的微信公众号及外部推送模板（enabled=false）。字段规范见 docs/sources.md。",
+  "$comment": "ECHOT 老板版高纯度商业信源配置（路线 B：全品类电商与消费品牌决策视角）：默认启用 4 个实测稳定可抓取的权威数据/商业/出海公开信源；预置 13 个商业深度、电商大盘数据机构、国家部委与核心电商平台公众号模板（enabled=false），填入真实 ghid 并配合 DAJIALA_KEY 后即可在后台启用。",
   "sources": [
     {
-      "id": "web-pai-home",
-      "name": "派代 / 电商派",
+      "id": "overseas-marketplacepulse",
+      "name": "Marketplace Pulse（全球平台格局、Amazon/TikTok Shop/Temu/SHEIN 费率与数据研究，建议设为 data_institution）",
       "kind": "web_list",
       "config": {
-        "url": "https://www.pai.com.cn/",
+        "url": "https://www.marketplacepulse.com/articles",
         "parseMode": "html",
-        "itemSelector": "div:has(> div > h3 > a[href^='/p/'])",
-        "linkSelector": "h3 a",
-        "titleSelector": "h3 a",
-        "allowUrlPrefixes": ["https://www.pai.com.cn/p/"],
-        "publishedAtUtcOffset": "+08:00",
+        "acceptLanguage": "en-US,en;q=0.9",
+        "itemSelector": "div.list-single-post",
+        "linkSelector": "a[href^='/articles/']",
+        "titleSelector": "h3",
+        "publishedAtSelector": "time",
+        "publishedAtUtcOffset": "+00:00",
+        "allowUrlPrefixes": ["https://www.marketplacepulse.com/articles/"],
         "detail": {
-          "maxFetches": 8,
-          "publishedAtSelector": "h1 + div > div.text-xs",
-          "publishedAtUtcOffset": "+08:00"
+          "maxFetches": 6,
+          "publishedAtSelector": "time",
+          "publishedAtUtcOffset": "+00:00",
+          "publishedAtAuthoritative": true
         },
         "_aihot": {
-          "initialBackfillLimit": 8
+          "initialBackfillLimit": 6
         }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": ["电商垂媒"],
+      "interval_minutes": 360,
+      "tags": ["出海跨境", "数据机构", "渠道格局"],
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": true
     },
     {
-      "id": "web-100ec-home",
-      "name": "网经社（电商门户）",
+      "id": "media-ebrun-retail",
+      "name": "亿邦动力·零售电商（国内平台规则、商业格局与头部消费品牌报道）",
       "kind": "web_list",
       "config": {
-        "url": "https://www.100ec.cn/",
+        "url": "https://www.ebrun.com/retail/",
         "parseMode": "html",
-        "itemSelector": "li:has(> a[href*='detail--']), .toutiao dl:has(> dt > a[href*='detail--'])",
-        "linkSelector": "a[href*='detail--']",
-        "titleSelector": "a[href*='detail--']",
-        "allowUrlPrefixes": ["https://www.100ec.cn/detail--", "http://www.100ec.cn/detail--"],
+        "itemSelector": "div.liebiao-item-xinwen",
+        "linkSelector": "a[href*='.shtml']",
+        "titleSelector": "p.liebiao-xinwen-title",
+        "allowUrlPrefixes": ["https://www.ebrun.com/"],
         "publishedAtUtcOffset": "+08:00",
-        "detail": {
-          "maxFetches": 8,
-          "publishedAtSelector": ".title_detail span",
-          "publishedAtUtcOffset": "+08:00"
+        "ingestNoiseFilter": {
+          "dropMarkersTitleOnly": ["征集报名", "点击报名", "峰会预告", "大会议程", "招商手册"]
         },
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": ["电商垂媒"],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "web-linkshop-home",
-      "name": "联商网（零售与全渠道）",
-      "kind": "web_list",
-      "config": {
-        "url": "https://www.linkshop.com/",
-        "parseMode": "html",
-        "itemSelector": "ul.img_list > li",
-        "linkSelector": "a[href*='/news/']",
-        "titleSelector": "a[href*='/news/']",
-        "allowUrlPrefixes": ["https://www.linkshop.com/news/", "http://www.linkshop.com/news/"],
-        "publishedAtUtcOffset": "+08:00",
         "detail": {
           "maxFetches": 8,
-          "publishedAtSelector": ".info span.time",
+          "publishedAtSelector": "p.date-time",
           "publishedAtUtcOffset": "+08:00"
         },
         "_aihot": {
@@ -86,17 +62,31 @@
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 90,
-      "tags": ["零售媒体"],
+      "tags": ["商业媒体", "渠道格局"],
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": true
     },
     {
-      "id": "rss-tmtpost",
-      "name": "钛媒体（商业与消费科技）",
-      "kind": "rss",
+      "id": "overseas-brandark",
+      "name": "品牌方舟 BrandArk（中国消费品牌出海财报、案例复盘与海外渠道动态）",
+      "kind": "web_list",
       "config": {
-        "feedUrl": "https://www.tmtpost.com/rss.xml",
+        "url": "https://www.brandark.com/",
+        "parseMode": "html",
+        "itemSelector": "div.ugc-article-item__main",
+        "linkSelector": "a[href*='/t/']",
+        "titleSelector": "a[href*='/t/']",
+        "allowUrlPrefixes": ["https://www.brandark.com/t/"],
+        "publishedAtUtcOffset": "+08:00",
+        "ingestNoiseFilter": {
+          "dropMarkersTitleOnly": ["圆满举行", "点击报名", "峰会预告", "展会预告"]
+        },
+        "detail": {
+          "maxFetches": 8,
+          "publishedAtSelector": ".article-time",
+          "publishedAtUtcOffset": "+08:00"
+        },
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -104,18 +94,34 @@
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": ["商业媒体"],
+      "interval_minutes": 120,
+      "tags": ["出海跨境", "品牌案例"],
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": true
     },
     {
-      "id": "rss-woshipm",
-      "name": "人人都是产品经理（产品与电商运营）",
-      "kind": "rss",
+      "id": "overseas-cifnews",
+      "name": "雨果跨境（海外平台规则、关税合规与出海动态，建议设为 high_volume_media）",
+      "kind": "web_list",
       "config": {
-        "feedUrl": "https://www.woshipm.com/feed",
+        "url": "https://www.cifnews.com/",
+        "parseMode": "html",
+        "itemSelector": "div.cif-article__body",
+        "linkSelector": "a[href*='/article/']",
+        "titleSelector": "a[href*='/article/']",
+        "allowUrlPrefixes": ["https://www.cifnews.com/article/"],
+        "publishedAtUtcOffset": "+08:00",
+        "ingestNoiseFilter": {
+          "dropMarkersTitleOnly": [
+            "点击报名", "峰会", "展会", "直播预告", "教程", "手把手", "保姆级", "避坑指南", "实操步骤"
+          ]
+        },
+        "detail": {
+          "maxFetches": 8,
+          "publishedAtSelector": "div.date",
+          "publishedAtUtcOffset": "+08:00"
+        },
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -123,125 +129,32 @@
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 90,
-      "tags": ["产品运营"],
+      "interval_minutes": 120,
+      "tags": ["出海跨境", "平台规则"],
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": true
     },
     {
-      "id": "rss-ifanr",
-      "name": "爱范儿（消费与平台动态）",
-      "kind": "rss",
+      "id": "mp-latepost",
+      "name": "晚点 LatePost（大厂战略、电商平台博弈与深度财报，填入 ghid 后在后台启用）",
+      "kind": "mp_account",
       "config": {
-        "feedUrl": "https://www.ifanr.com/feed",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "ghid": "gh_TODO_latepost",
+        "nickname": "晚点LatePost"
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 90,
-      "tags": ["商业科技"],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rss-geekpark",
-      "name": "极客公园（平台算法与科技商业）",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.geekpark.net/rss",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 90,
-      "tags": ["商业科技"],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "mp-qianniu",
-      "name": "千牛头条（待填 ghid 并配 DAJIALA_KEY）",
-      "kind": "mp_account",
-      "config": {
-        "ghid": "gh_TODO_qianniu",
-        "nickname": "千牛头条",
-        "publisherRole": "organization"
-      },
-      "tier": "T1_5",
-      "owner_entity_id": "taotian",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": ["平台官方", "公众号"],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": false
-    },
-    {
-      "id": "mp-douyin-ec",
-      "name": "抖音电商学习中心（待填 ghid 并配 DAJIALA_KEY）",
-      "kind": "mp_account",
-      "config": {
-        "ghid": "gh_TODO_douyin_ec",
-        "nickname": "抖音电商学习中心",
-        "publisherRole": "organization"
-      },
-      "tier": "T1_5",
-      "owner_entity_id": "douyin",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": ["平台官方", "公众号"],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": false
-    },
-    {
-      "id": "mp-wechat-class",
-      "name": "微信公开课（待填 ghid 并配 DAJIALA_KEY）",
-      "kind": "mp_account",
-      "config": {
-        "ghid": "gh_TODO_wechat_class",
-        "nickname": "微信公开课",
-        "publisherRole": "organization"
-      },
-      "tier": "T1_5",
-      "owner_entity_id": "wechat-shop",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": ["平台官方", "公众号"],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": false
-    },
-    {
-      "id": "mp-pdd-merchant",
-      "name": "拼多多商家服务（待填 ghid 并配 DAJIALA_KEY）",
-      "kind": "mp_account",
-      "config": {
-        "ghid": "gh_TODO_pdd_merchant",
-        "nickname": "拼多多商家服务",
-        "publisherRole": "organization"
-      },
-      "tier": "T1_5",
-      "owner_entity_id": "pinduoduo",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": ["平台官方", "公众号"],
+      "interval_minutes": 180,
+      "tags": ["商业深度", "渠道格局", "公众号"],
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": false
     },
     {
       "id": "mp-ebrun",
-      "name": "亿邦动力（待填 ghid 并配 DAJIALA_KEY）",
+      "name": "亿邦动力公众号（电商平台规则与产业深报，填入 ghid 后在后台启用）",
       "kind": "mp_account",
       "config": {
         "ghid": "gh_TODO_ebrun",
@@ -251,14 +164,14 @@
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 120,
-      "tags": ["电商垂媒", "公众号"],
+      "tags": ["商业深度", "平台规则", "公众号"],
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": false
     },
     {
       "id": "mp-txws",
-      "name": "天下网商（待填 ghid 并配 DAJIALA_KEY）",
+      "name": "天下网商（头部消费品牌经营复盘与平台大盘，填入 ghid 后在后台启用）",
       "kind": "mp_account",
       "config": {
         "ghid": "gh_TODO_txws",
@@ -267,15 +180,15 @@
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": ["电商垂媒", "公众号"],
+      "interval_minutes": 180,
+      "tags": ["品牌案例", "商业深度", "公众号"],
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": false
     },
     {
       "id": "mp-daofa",
-      "name": "刀法研究所（待填 ghid 并配 DAJIALA_KEY）",
+      "name": "刀法研究所（消费品牌增长与商业模型复盘，填入 ghid 后在后台启用）",
       "kind": "mp_account",
       "config": {
         "ghid": "gh_TODO_daofa",
@@ -285,21 +198,181 @@
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 180,
-      "tags": ["品牌消费", "公众号"],
+      "tags": ["品牌案例", "商业深度", "公众号"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mp-mojing",
+      "name": "魔镜洞察（跨品类电商大盘与高增长赛道数据，填入 ghid 后启用，建议设为 data_institution）",
+      "kind": "mp_account",
+      "config": {
+        "ghid": "gh_TODO_mojing",
+        "nickname": "魔镜洞察"
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": ["市场数据", "数据机构", "公众号"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mp-questmobile",
+      "name": "QuestMobile（国内电商与内容平台流量格局数据，填入 ghid 后启用，建议设为 data_institution）",
+      "kind": "mp_account",
+      "config": {
+        "ghid": "gh_TODO_questmobile",
+        "nickname": "QuestMobile"
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": ["市场数据", "数据机构", "公众号"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mp-samr",
+      "name": "市说新语（国家市场监管总局：反垄断、平台合规与质量消保执法，填入 ghid 后启用）",
+      "kind": "mp_account",
+      "config": {
+        "ghid": "gh_TODO_samr",
+        "nickname": "市说新语",
+        "publisherRole": "organization"
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": ["政策合规", "税务监管", "公众号"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mp-mofcom",
+      "name": "商务微新闻（商务部：消费补贴政策、以旧换新与跨境贸易新政，填入 ghid 后启用）",
+      "kind": "mp_account",
+      "config": {
+        "ghid": "gh_TODO_mofcom",
+        "nickname": "商务微新闻",
+        "publisherRole": "organization"
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": ["政策合规", "国补政策", "公众号"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mp-qianniu",
+      "name": "千牛头条（淘天官方，填入 ghid 后启用，建议设为 platform_announcement）",
+      "kind": "mp_account",
+      "config": {
+        "ghid": "gh_TODO_qianniu",
+        "nickname": "千牛头条",
+        "publisherRole": "organization"
+      },
+      "tier": "T1_5",
+      "owner_entity_id": "taotian",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": ["平台官方", "平台规则", "公众号"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mp-douyin-ec",
+      "name": "抖音电商学习中心（填入 ghid 后启用，建议设为 platform_announcement）",
+      "kind": "mp_account",
+      "config": {
+        "ghid": "gh_TODO_douyin_ec",
+        "nickname": "抖音电商学习中心",
+        "publisherRole": "organization"
+      },
+      "tier": "T1_5",
+      "owner_entity_id": "douyin",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": ["平台官方", "平台规则", "公众号"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mp-jd",
+      "name": "京东黑板报（填入 ghid 后启用，建议设为 platform_announcement）",
+      "kind": "mp_account",
+      "config": {
+        "ghid": "gh_TODO_jd",
+        "nickname": "京东黑板报",
+        "publisherRole": "organization"
+      },
+      "tier": "T1_5",
+      "owner_entity_id": "jd",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": ["平台官方", "平台规则", "公众号"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mp-wechat-class",
+      "name": "微信公开课（填入 ghid 后启用，建议设为 platform_announcement）",
+      "kind": "mp_account",
+      "config": {
+        "ghid": "gh_TODO_wechat_class",
+        "nickname": "微信公开课",
+        "publisherRole": "organization"
+      },
+      "tier": "T1_5",
+      "owner_entity_id": "wechat-shop",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": ["平台官方", "平台规则", "公众号"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mp-pdd-merchant",
+      "name": "拼多多商家服务（填入 ghid 后启用，建议设为 platform_announcement）",
+      "kind": "mp_account",
+      "config": {
+        "ghid": "gh_TODO_pdd_merchant",
+        "nickname": "拼多多商家服务",
+        "publisherRole": "organization"
+      },
+      "tier": "T1_5",
+      "owner_entity_id": "pinduoduo",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": ["平台官方", "平台规则", "公众号"],
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": false
     },
     {
       "id": "ext-platform-rules-push",
-      "name": "平台规则中心外部推送（需配置 INGEST_TOKEN）",
+      "name": "平台规则与政策外部推送（需配置 INGEST_TOKEN）",
       "kind": "external",
       "config": {},
       "tier": "T1",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 1440,
-      "tags": ["平台规则", "外部推送"],
+      "tags": ["政策合规", "外部推送"],
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": false
