@@ -1,5 +1,5 @@
 {
-  "$comment": "ECHOT 老板版高纯度商业信源配置（路线 B：全品类电商与消费品牌决策视角）：默认启用 4 个实测稳定可抓取的权威数据/商业/出海公开信源；预置 13 个商业深度、电商大盘数据机构、国家部委与核心电商平台公众号模板（enabled=false），填入真实 ghid 并配合 DAJIALA_KEY 后即可在后台启用。",
+  "$comment": "ECHOT 老板版高纯度商业信源配置（路线 B：全品类电商与消费品牌决策视角）：默认启用 9 个实测稳定可直抓的权威部委/统计/数据机构/商业与出海公开信源；预置 12 个商业深度、电商大盘数据机构、国家部委与核心电商平台公众号模板（enabled=false），填入真实 ghid 并配合 DAJIALA_KEY 后即可在后台启用。",
   "sources": [
     {
       "id": "overseas-marketplacepulse",
@@ -114,7 +114,7 @@
         "publishedAtUtcOffset": "+08:00",
         "ingestNoiseFilter": {
           "dropMarkersTitleOnly": [
-            "点击报名", "峰会", "展会", "直播预告", "教程", "手把手", "保姆级", "避坑指南", "实操步骤"
+            "点击报名", "峰会", "展会", "直播预告", "教程", "手把手", "保姆级", "避坑指南", "实操步骤", "免费送", "送会员"
           ]
         },
         "detail": {
@@ -131,6 +131,178 @@
       "participation_mode": "editorial",
       "interval_minutes": 120,
       "tags": ["出海跨境", "平台规则"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "data-questmobile",
+      "name": "QuestMobile 官网·行业研究报告（国内电商与内容平台流量格局、双11/人群趋势报告，建议设为 data_institution）",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.questmobile.com.cn/research/reports",
+        "parseMode": "html",
+        "itemSelector": "dd",
+        "linkSelector": "h3 a[href*='/research/report/']",
+        "titleSelector": "h3 a[href*='/research/report/']",
+        "publishedAtSelector": "span.shijian",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://www.questmobile.com.cn/research/report/"],
+        "detail": {
+          "maxFetches": 6,
+          "publishedAtUtcOffset": "+08:00"
+        },
+        "_aihot": {
+          "initialBackfillLimit": 6
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 360,
+      "tags": ["市场数据", "数据机构"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "gov-stats-zxfb",
+      "name": "国家统计局·数据发布（社会消费品零售总额、全国网上零售额、CPI 与宏观消费一手数据）",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.stats.gov.cn/sj/zxfb/index.html",
+        "parseMode": "html",
+        "publisherRole": "organization",
+        "itemSelector": "div.list-content ul li",
+        "linkSelector": "a[href*='t202']",
+        "titleSelector": "a[href*='t202']",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://www.stats.gov.cn/sj/zxfb/"],
+        "ingestNoiseFilter": {
+          "dropMarkersTitleOnly": [
+            "妇女", "儿童", "粮食", "能源", "煤炭", "规模以上工业", "固定资产投资", "房地产", "农业", "畜牧", "生产资料", "钢材", "生猪"
+          ]
+        },
+        "detail": {
+          "maxFetches": 6,
+          "publishedAtUtcOffset": "+08:00"
+        },
+        "_aihot": {
+          "initialBackfillLimit": 6
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 360,
+      "tags": ["宏观数据", "政策合规"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "gov-chinatax-cases",
+      "name": "国家税务总局·税案通报（涉税违规、虚假开票、电商及主播偷逃税与出口退税执法案例）",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.chinatax.gov.cn/chinatax/n810219/c102025/common_listwyc.html",
+        "parseMode": "html",
+        "publisherRole": "organization",
+        "itemSelector": ".pagelist li",
+        "linkSelector": "a[href*='content.html']",
+        "titleSelector": "a[href*='content.html']",
+        "publishedAtSelector": "span.time",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://www.chinatax.gov.cn/"],
+        "detail": {
+          "maxFetches": 6,
+          "publishedAtUtcOffset": "+08:00"
+        },
+        "_aihot": {
+          "initialBackfillLimit": 6
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 360,
+      "tags": ["政策合规", "税务监管"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "gov-chinatax-news",
+      "name": "国家税务总局·税务新闻（税收政策、税务行政复议与合规申报新规）",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810724/common_list_swxw.html",
+        "parseMode": "html",
+        "publisherRole": "organization",
+        "itemSelector": ".pagelist li",
+        "linkSelector": "a[href*='content.html']",
+        "titleSelector": "a[href*='content.html']",
+        "publishedAtSelector": "span.time",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://www.chinatax.gov.cn/"],
+        "ingestNoiseFilter": {
+          "dropMarkersTitleOnly": [
+            "全会精神", "从严治党", "中心组", "研讨班", "宣讲团", "升国旗", "会见", "调研", "党建", "警示教育", "金砖"
+          ]
+        },
+        "detail": {
+          "maxFetches": 6,
+          "publishedAtUtcOffset": "+08:00"
+        },
+        "_aihot": {
+          "initialBackfillLimit": 6
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 360,
+      "tags": ["政策合规", "税务监管"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "gov-mofcom-policy",
+      "name": "商务部官网·政策与司局发布（电子商务司/消费促进司数据与消费/贸易政策公告）",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.mofcom.gov.cn/",
+        "parseMode": "html",
+        "publisherRole": "organization",
+        "itemSelector": "a[href*='/art/202']",
+        "linkSelector": "a[href*='/art/202']",
+        "titleSelector": "a[href*='/art/202']",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": [
+          "https://www.mofcom.gov.cn/xwfb/sjfzrfb/art/",
+          "https://www.mofcom.gov.cn/zwgk/zcfb/art/"
+        ],
+        "ingestNoiseFilter": {
+          "dropMarkersTitleOnly": [
+            "党风廉政", "警示教育", "会见", "联委会", "配额招标", "甘草"
+          ]
+        },
+        "detail": {
+          "maxFetches": 6,
+          "publishedAtSelector": "meta[name='PubDate']",
+          "publishedAtUtcOffset": "+08:00"
+        },
+        "_aihot": {
+          "initialBackfillLimit": 6
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 360,
+      "tags": ["政策合规", "国补政策"],
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": true
@@ -221,23 +393,6 @@
       "enabled": false
     },
     {
-      "id": "mp-questmobile",
-      "name": "QuestMobile（国内电商与内容平台流量格局数据，填入 ghid 后启用，建议设为 data_institution）",
-      "kind": "mp_account",
-      "config": {
-        "ghid": "gh_TODO_questmobile",
-        "nickname": "QuestMobile"
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 240,
-      "tags": ["市场数据", "数据机构", "公众号"],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": false
-    },
-    {
       "id": "mp-samr",
       "name": "市说新语（国家市场监管总局：反垄断、平台合规与质量消保执法，填入 ghid 后启用）",
       "kind": "mp_account",
@@ -275,11 +430,11 @@
     },
     {
       "id": "mp-qianniu",
-      "name": "千牛头条（淘天官方，填入 ghid 后启用，建议设为 platform_announcement）",
+      "name": "淘宝规则 / 千牛（淘天官方，微信搜“淘宝规则”或“千牛”填入 ghid 后启用，建议设为 platform_announcement）",
       "kind": "mp_account",
       "config": {
         "ghid": "gh_TODO_qianniu",
-        "nickname": "千牛头条",
+        "nickname": "千牛",
         "publisherRole": "organization"
       },
       "tier": "T1_5",
