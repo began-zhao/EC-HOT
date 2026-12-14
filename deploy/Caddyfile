@@ -7,5 +7,12 @@
 	header ?X-Content-Type-Options "nosniff"
 	header ?Referrer-Policy "strict-origin-when-cross-origin"
 	header ?Permissions-Policy "camera=(), microphone=(), geolocation=()"
-	reverse_proxy web:3000
+	handle /e28f1449b5315c2e053231049be96dda.txt {
+		header Content-Type "text/plain; charset=utf-8"
+		respond "5afb1502628f8a2a0f64c98b96d38ce27e5d65af" 200
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
 }
